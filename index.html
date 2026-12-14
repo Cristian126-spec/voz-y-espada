@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Voz y Espada — Feudo y Mesa Redonda (1428)</title>
+  <link rel="stylesheet" href="./styles.css?v=1" />
+</head>
+<body>
+  <div id="loading-screen" class="overlay-screen">
+    <div class="loading-box panel-medieval">
+      <h1 class="game-title">VOZ Y ESPADA</h1>
+      <p class="subtitle">Francia, 1428 · Crónicas de Valombre</p>
+      <div class="progress-track">
+        <div id="loading-bar" class="progress-fill" style="width: 0%"></div>
+      </div>
+      <p id="loading-status" class="loading-status">Cargando crónicas y atlas...</p>
+      <p id="loading-tip" class="loading-tip">Consejo: Usa la Fe en batalla para activar las habilidades de los Caballeros de la Mesa.</p>
+    </div>
+  </div>
+  <div id="game-shell">
+    <canvas id="game-canvas" width="960" height="540"></canvas>
+    <header id="hud-top" class="hud-bar">
+      <div class="hud-group resources-group">
+        <div class="res-pill" title="Oro"><img data-icon="icon_oro" alt="Oro" /><span id="hud-oro">250</span></div>
+        <div class="res-pill" title="Reliquias"><img data-icon="icon_reliquia" alt="Reliquias" /><span id="hud-reliquias">3</span></div>
+        <div class="res-pill" title="Fe"><img data-icon="icon_fe" alt="Fe" /><span id="hud-fe">10</span></div>
+        <div class="res-pill" title="Madera"><img data-icon="icon_madera" alt="Madera" /><span id="hud-madera">120</span></div>
+        <div class="res-pill" title="Piedra"><img data-icon="icon_piedra" alt="Piedra" /><span id="hud-piedra">80</span></div>
+        <div class="res-pill" title="Hierro"><img data-icon="icon_hierro" alt="Hierro" /><span id="hud-hierro">30</span></div>
+        <div class="res-pill" title="Población"><span>👥</span><span id="hud-pob">12/20</span></div>
+      </div>
+      <div class="hud-group right-group">
+        <div class="level-pill" title="Nivel y XP">
+          <img data-icon="icon_xp" alt="Nivel" />
+          <span>Nv.<strong id="hud-nivel">1</strong></span>
+          <div class="xp-mini-track"><div id="hud-xp-bar" class="xp-mini-fill"></div></div>
+        </div>
+        <button id="btn-fullscreen" class="btn-icon" title="Pantalla completa" aria-label="Pantalla completa">⛶</button>
+        <button id="btn-settings" class="btn-icon" title="Ajustes" aria-label="Ajustes">⚙</button>
+      </div>
+    </header>
+    <nav id="hud-bottom" class="hud-bar">
+      <button id="btn-shop" class="btn-medieval primary">🏰 Construir</button>
+      <button id="btn-missions" class="btn-medieval">📜 Misiones <span id="badge-missions" class="badge">1</span></button>
+      <button id="btn-heroes" class="btn-medieval">🛡 Mesa Redonda</button>
+      <button id="btn-battle" class="btn-medieval danger">⚔ Batalla</button>
+    </nav>
+    <div id="build-banner" class="hidden">
+      <span id="build-banner-text">Toca una casilla verde para construir</span>
+      <button id="btn-cancel-build" class="btn-medieval danger">Cancelar</button>
+    </div>
+    <div id="battle-hud" class="hidden">
+      <div class="battle-top-bar">
+        <div id="battle-phase-label" class="battle-pill">Fase de Despliegue — Coloca tus unidades en casillas azules</div>
+        <div class="battle-top-actions">
+          <button id="btn-start-combat" class="btn-medieval primary">⚔ Iniciar Combate</button>
+          <button id="btn-end-turn" class="btn-medieval primary hidden">Terminar Turno</button>
+          <button id="btn-retreat" class="btn-medieval danger">Retirarse</button>
+        </div>
+      </div>
+      <div class="battle-bottom-panel panel-medieval">
+        <div class="battle-tabs">
+          <button class="tab-btn active" data-btab="mis-unidades">Mis unidades</button>
+          <button class="tab-btn" data-btab="reclutar">Reclutar</button>
+          <div id="battle-selected-info" class="selected-unit-info">Selecciona una unidad o casilla</div>
+        </div>
+        <div id="battle-cards-row" class="battle-cards-row"></div>
+      </div>
+    </div>
+    <div id="dialog-overlay" class="overlay-screen hidden">
+      <img id="dialog-bg" class="dialog-bg" alt="" />
+      <div class="dialog-scrim"></div>
+      <div class="dialog-stage">
+        <img id="dialog-portrait" class="dialog-portrait" alt="" />
+        <div class="dialog-box panel-medieval">
+          <div class="dialog-speaker-row">
+            <span id="dialog-speaker" class="dialog-speaker">Maese Thibault</span>
+            <span id="dialog-role" class="dialog-role">Mayordomo del Señorío</span>
+          </div>
+          <p id="dialog-text" class="dialog-text"></p>
+          <div class="dialog-actions">
+            <button id="btn-dialog-goto" class="btn-medieval hidden">📍 Ir allí</button>
+            <button id="btn-dialog-next" class="btn-medieval primary">Continuar ▸</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="modal-overlay" class="overlay-screen hidden">
+      <div id="modal-card" class="modal-card panel-medieval">
+        <div class="modal-header">
+          <h2 id="modal-title">Título</h2>
+          <button id="btn-modal-close" class="btn-icon" aria-label="Cerrar">✕</button>
+        </div>
+        <div id="modal-tabs" class="modal-tabs hidden"></div>
+        <div id="modal-body" class="modal-body"></div>
+      </div>
+    </div>
+    <div id="toast-container"></div>
+  </div>
+  <script type="module" src="./js/main.js?v=1"></script>
+</body>
+</html>
